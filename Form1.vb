@@ -1,11 +1,11 @@
 ﻿Imports System.IO
 
 Public Class Form1
-
+    Private defaultDir As String = My.Settings.Default_Folder
     Private Sub BtnPickFolder_Click(sender As Object, e As EventArgs) Handles btnPickCopyFolder.Click
         Dim dialog = New FolderBrowserDialog
         dialog.Description = "Choose folder to be copied."
-        dialog.SelectedPath = Directory.GetParent(txtFoldertoCopy.Text).ToString & "\"
+        dialog.SelectedPath = defaultDir
         If DialogResult.OK = dialog.ShowDialog Then
             txtFoldertoCopy.Text = dialog.SelectedPath
         End If
@@ -13,8 +13,8 @@ Public Class Form1
 
     Private Sub BtnPickCreateFolder_Click(sender As Object, e As EventArgs) Handles btnPickCreateFolder.Click
         Dim dialog = New FolderBrowserDialog
-        dialog.Description = "Choose folder to create."
-        dialog.SelectedPath = Directory.GetParent(txtFoldertoCopy.Text).ToString & "\"
+        dialog.Description = "Choose folder in which to create the new folder."
+        dialog.SelectedPath = Directory.GetParent(txtFoldertoCopy.Text).ToString & "\" & Date.Today.Year + 1
         If DialogResult.OK = dialog.ShowDialog Then
             Select Case ckboxAddSuffix.CheckState
                 Case CheckState.Checked
@@ -78,13 +78,13 @@ Public Class Form1
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         btnExecute.Enabled = True
-        'txtFoldertoCopy.Text = defaultDir & "\" & Date.Today.Year & " Current Approval Files"
-        'Select Case ckboxAddSuffix.CheckState
-        '    Case CheckState.Checked
-        '        txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1 & " Current Approval Files"
-        '    Case Else
-        '        txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1
-        'End Select
+        txtFoldertoCopy.Text = defaultDir & "\" & Date.Today.Year & " Current Approval Files"
+        Select Case ckboxAddSuffix.CheckState
+            Case CheckState.Checked
+                txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1 & " Current Approval Files"
+            Case Else
+                txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1
+        End Select
     End Sub
 
     Private Sub ToolStripMenuItem1_Click(sender As Object, e As EventArgs)
@@ -105,18 +105,18 @@ Public Class Form1
         Dim dialog = New FolderBrowserDialog
         dialog.SelectedPath = Directory.GetParent(txtFoldertoCopy.Text).ToString & "\"
         dialog.Description = "Choose new default folder."
-        'If DialogResult.OK = dialog.ShowDialog Then
-        '    defaultDir = dialog.SelectedPath
-        '    My.Settings.Default_Folder = defaultDir
-        '    My.Settings.Save()
-        '    txtFoldertoCopy.Text = defaultDir & "\" & Date.Today.Year & " Current Approval Files"
-        '    Select Case ckboxAddSuffix.CheckState
-        '        Case CheckState.Checked
-        '            txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1 & " Current Approval Files"
-        '        Case Else
-        '            txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1
-        '    End Select
-        'End If
+        If DialogResult.OK = dialog.ShowDialog Then
+            defaultDir = dialog.SelectedPath
+            My.Settings.Default_Folder = defaultDir
+            My.Settings.Save()
+            txtFoldertoCopy.Text = defaultDir & "\" & Date.Today.Year & " Current Approval Files"
+            Select Case ckboxAddSuffix.CheckState
+                Case CheckState.Checked
+                    txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1 & " Current Approval Files"
+                Case Else
+                    txtFoldertoCreate.Text = defaultDir & "\" & Date.Today.Year + 1
+            End Select
+        End If
     End Sub
 
     Private Sub txtFoldertoCopy_TextChanged(sender As Object, e As EventArgs) Handles txtFoldertoCopy.TextChanged

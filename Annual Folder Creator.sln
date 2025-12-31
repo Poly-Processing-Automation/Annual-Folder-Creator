@@ -1,11 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.12.35506.116
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "Annual Folder Creator", "Annual Folder Creator.vbproj", "{E7C54D92-B648-4E10-848C-D3C69B4B07CB}"
-EndProject
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "AFCSetup", "..\AFCSetup\AFCSetup.vdproj", "{30087F0F-D17B-4165-B5AF-CF7372C83506}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,12 +25,6 @@ Global
 		{E7C54D92-B648-4E10-848C-D3C69B4B07CB}.Release|Any CPU.ActiveCfg = Release|x64
 		{E7C54D92-B648-4E10-848C-D3C69B4B07CB}.Release|x64.ActiveCfg = Release|x64
 		{E7C54D92-B648-4E10-848C-D3C69B4B07CB}.Release|x64.Build.0 = Release|x64
-		{30087F0F-D17B-4165-B5AF-CF7372C83506}.AnnualFolderCreatorSetup|Any CPU.ActiveCfg = Debug
-		{30087F0F-D17B-4165-B5AF-CF7372C83506}.AnnualFolderCreatorSetup|x64.ActiveCfg = Debug
-		{30087F0F-D17B-4165-B5AF-CF7372C83506}.Debug|Any CPU.ActiveCfg = Debug
-		{30087F0F-D17B-4165-B5AF-CF7372C83506}.Debug|x64.ActiveCfg = Debug
-		{30087F0F-D17B-4165-B5AF-CF7372C83506}.Release|Any CPU.ActiveCfg = Release
-		{30087F0F-D17B-4165-B5AF-CF7372C83506}.Release|x64.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
