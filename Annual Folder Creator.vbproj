@@ -9,17 +9,20 @@
     <MyType>WindowsForms</MyType>
     <Platforms>x64</Platforms>
     <SupportedOSPlatformVersion>10.0.18362.0</SupportedOSPlatformVersion>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <PackageId>AnnualFolderCreatorPkg</PackageId>
-    <ApplicationIcon>file_archive_folders_icon_193913.ico</ApplicationIcon>
-    <Title>Annual Folder Creator</Title>
+    <Title>Annual Folder Creator Setup</Title>
     <PackageIcon>file_archive_icon_193973.jpeg</PackageIcon>
     <Version>$(VersionPrefix)</Version>
     <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <ApplicationIcon>file_archive_folders_icon_193913.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <Content Include="file_archive_folders_icon_193913.ico" />
+        <Content Include="Annual Folder Creator Help.chm">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>    
   </ItemGroup>
 
   <ItemGroup>
@@ -34,11 +37,24 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Application.myapp</DependentUpon>
     </Compile>
+    <Compile Update="My Project\Resources.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Update="My Project\Settings.Designer.vb">
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="My Project\Resources.resx">
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
@@ -49,6 +65,9 @@
     <None Update="file_archive_icon_193973.jpeg">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
+    </None>
+    <None Update="How To Use.htm">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
